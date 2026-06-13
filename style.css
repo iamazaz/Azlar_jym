@@ -1,0 +1,468 @@
+/* ==========================================================================
+   1. GLOBAL STYLES & VARIABLE SYSTEM
+   ========================================================================== */
+:root {
+  --bg: #0B0B0D;
+  --surface: #17171A;
+  --ember: #FF5A1F;          /* Signature Accent Color */
+  --ember-soft: #FF8A4C;     /* Hover Accent Color */
+  --steel: #9A9AA1;          /* Muted Secondary Text */
+  --cream: #F4F1EA;          /* High Contrast Primary Text */
+  --border: rgba(255,255,255,0.08);
+}
+
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+html { 
+  scroll-behavior: smooth; 
+}
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .display {
+  font-family: 'Anton', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==========================================================================
+   2. HEADER & NAVIGATION
+   ========================================================================== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(11,11,13,0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+
+.logo {
+  font-family: 'Anton', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.08em;
+}
+
+.logo span { 
+  color: var(--ember); 
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--steel);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: color 0.25s ease;
+}
+
+.nav-links a:hover, 
+.nav-links a:focus-visible { 
+  color: var(--cream); 
+}
+
+.nav-cta {
+  background: var(--ember);
+  color: #0B0B0D;
+  padding: 10px 22px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.nav-cta:hover, 
+.nav-cta:focus-visible {
+  background: var(--ember-soft);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   3. HERO SECTION (MAIN IMPRESSION)
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 76px;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(100deg, rgba(11,11,13,0.96) 30%, rgba(11,11,13,0.55) 100%),
+    url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+  z-index: 0;
+}
+
+/* Giant background decorative layout text */
+.hero-bg-text {
+  position: absolute;
+  top: 50%;
+  right: -4%;
+  transform: translateY(-50%);
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(8rem, 22vw, 22rem);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.06);
+  z-index: 1;
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  padding: 80px 0;
+}
+
+.eyebrow {
+  color: var(--ember);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: 0.1s;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 8vw, 6.2rem);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: 0.25s;
+}
+
+.hero h1 .accent {
+  background: linear-gradient(90deg, var(--ember-soft), var(--ember));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--steel);
+  font-size: 1.1rem;
+  max-width: 480px;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: 0.4s;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: 0.55s;
+}
+
+/* Reusable Button System */
+.btn-primary, .btn-secondary {
+  display: inline-block;
+  padding: 16px 32px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--ember);
+  color: #0B0B0D;
+}
+
+.btn-primary:hover, 
+.btn-primary:focus-visible {
+  background: var(--ember-soft);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  border: 1px solid var(--border);
+  color: var(--cream);
+  background: transparent;
+}
+
+.btn-secondary:hover, 
+.btn-secondary:focus-visible {
+  border-color: var(--ember);
+  color: var(--ember-soft);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   4. COMMON SECTION LAYOUTS
+   ========================================================================== */
+section { 
+  padding: 110px 0; 
+  position: relative; 
+}
+
+.section-label {
+  color: var(--ember);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.section-title {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  margin-bottom: 20px;
+}
+
+/* Scroll Trigger Reveal Base Classes */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   5. ABOUT COMPONENT
+   ========================================================================== */
+.about {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.about-images {
+  position: relative;
+  height: 480px;
+}
+
+.about-images img {
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.about-img-main {
+  position: absolute;
+  width: 78%;
+  height: 80%;
+  top: 0; left: 0;
+  z-index: 2;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.about-img-sub {
+  position: absolute;
+  width: 55%;
+  height: 48%;
+  bottom: 0; right: 0;
+  z-index: 1;
+  border: 6px solid var(--bg);
+}
+
+.about p {
+  color: var(--steel);
+  margin-bottom: 20px;
+  font-size: 1.05rem;
+}
+
+/* Stats Component */
+.about-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+}
+
+.stat-num {
+  font-family: 'Anton', sans-serif;
+  font-size: 2.6rem;
+  color: var(--ember);
+  line-height: 1;
+}
+
+.stat-label {
+  color: var(--steel);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   6. SERVICES GRID COMPONENT
+   ========================================================================== */
+.services-header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 64px;
+}
+
+.services-header p { 
+  color: var(--steel); 
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.service-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--ember);
+}
+
+.service-img {
+  height: 220px;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.service-body { 
+  padding: 28px; 
+}
+
+.service-body h3 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+}
+
+.service-body p {
+  color: var(--steel);
+  font-size: 0.95rem;
+}
+
+.service-tag {
+  color: var(--ember);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: block;
+}
+
+/* ==========================================================================
+   7. FOOTER SYSTEM
+   ========================================================================== */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 0;
+  text-align: center;
+  color: var(--steel);
+  font-size: 0.9rem;
+}
+
+footer .logo { 
+  margin-bottom: 8px; 
+}
+
+/* ==========================================================================
+   8. RESPONSIVE MEDIA QUERIES (TABLETS & PHONES)
+   ========================================================================== */
+@media (max-width: 860px) {
+  .nav-links { 
+    display: none; 
+  }
+  
+  .about-grid { 
+    grid-template-columns: 1fr; 
+    gap: 48px; 
+  }
+  
+  .about-images { 
+    height: 380px; 
+  }
+  
+  .services-grid { 
+    grid-template-columns: 1fr; 
+  }
+  
+  .hero-bg-text { 
+    display: none; 
+  }
+}
+
+/* System Accessibility Feature for users who prefer no animations */
+@media (prefers-reduced-motion: reduce) {
+  * { 
+    animation: none !important; 
+    transition: none !important; 
+  }
+  .reveal { 
+    opacity: 1; 
+    transform: none; 
+  }
+}
